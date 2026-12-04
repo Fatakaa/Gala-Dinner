@@ -444,26 +444,14 @@
         KEY = "onederland-guestbook-v1";
       const $ = (s) => document.querySelector(s),
         $$ = (s) => [...document.querySelectorAll(s)];
-      let recs = load();
-      function load() {
-        try {
-          return JSON.parse(localStorage.getItem(KEY)) || [];
-        } catch (e) {
-          return [];
-        }
+      let recs = [];
+      async function loadRemote() {
+        const response = await fetch("/api/recordings", { cache: "no-store" });
+        if (!response.ok) throw new Error("Could not load the guestbook archive.");
+        const payload = await response.json();
+        recs = (payload.recordings || []).map(r => ({ ...r, data: r.audioUrl || null }));
       }
-      function save() {
-        try {
-          localStorage.setItem(KEY, JSON.stringify(recs));
-        } catch (e) {
-          try {
-            localStorage.setItem(
-              KEY,
-              JSON.stringify(recs.map((r) => ({ ...r, data: null }))),
-            );
-          } catch (e2) {}
-        }
-      }
+      function save() { /* Production recordings are persisted by the API, never localStorage. */ }
       const fmt = (s) =>
         String(Math.floor(s / 60)).padStart(2, "0") +
         ":" +
@@ -743,14 +731,6 @@
         if (take && take.sim) tone(secs || 3);
         else $("#aud").play();
       }
-      function toData(b) {
-        return new Promise((r) => {
-          const f = new FileReader();
-          f.onload = () => r(f.result);
-          f.onerror = () => r(null);
-          f.readAsDataURL(b);
-        });
-      }
       async function saveRec() {
         if (countAlbum(cur.id) >= CAP) {
           $("#recHint").textContent =
@@ -765,22 +745,26 @@
           if (!guests().includes(pid) && guests().length >= PEOPLE)
             pid = guests()[0];
         }
-        const r = {
-          id: Date.now(),
-          album: cur.id,
-          q: qi,
-          pid,
-          name: isAnon ? null : nm || null,
-          anon: isAnon,
-          dur: Math.max(secs, 1),
-          sim: take.sim,
-          to: ($("#rc").value || "").trim() || null,
-          data: take.sim ? null : await toData(take.blob),
-        };
-        recs.push(r);
-        save();
+        if (take.sim || !take.blob) {
+          $("#recHint").textContent = "Please record a real voice message before saving.";
+          return;
+        }
+        const form = new FormData();
+        form.append("album", cur.id);
+        form.append("q", String(qi));
+        form.append("pid", pid || "");
+        form.append("name", isAnon ? "" : (nm || ""));
+        form.append("anon", String(isAnon));
+        form.append("duration", String(Math.max(secs, 1)));
+        form.append("recipient", ($("#rc").value || "").trim());
+        form.append("audio", take.blob, `guest-recording.${(take.blob.type || "audio/webm").includes("mp4") ? "mp4" : (take.blob.type || "audio/webm").includes("ogg") ? "ogg" : "webm"}`);
+        const response = await fetch("/api/recordings", { method: "POST", body: form });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) { $("#recHint").textContent = payload.error || "Could not save recording. Please try again."; return; }
+        const saved = { ...payload.recording, data: payload.recording.audioUrl };
+        recs.push(saved);
         $("#doneMsg").textContent =
-          `Saved to Album ${cur.n}: ${cur.name} · ${fmt(r.dur)}${r.sim ? " (simulated take)" : ""}. ${CAP - countAlbum(cur.id)} slots left in this album.`;
+          `Saved to Album ${cur.n}: ${cur.name} · ${fmt(saved.dur)}. ${CAP - countAlbum(cur.id)} slots left in this album.`;
         go("done");
       }
       $("#again").onclick = () => {
@@ -1111,8 +1095,10 @@
         };
         f();
       }
-      renderCards();
       draw();
+      loadRemote().then(() => { renderCards(); }).catch(() => {
+        $("#albumCards").innerHTML = '<p class="hint">The online guestbook is temporarily unavailable. Please refresh in a moment.</p>';
+      });
     </script>
   </body>
 </html>
