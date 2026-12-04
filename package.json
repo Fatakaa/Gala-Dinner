@@ -1,0 +1,8 @@
+{
+  "name": "onederland-gala-voice-guestbook",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.850.0"
+  }
+}

@@ -33,15 +33,16 @@ export async function onRequestPost({ request, env }) {
       if (!already && (people?.n || 0) >= 70) return json({ error: "Participant capacity is full." }, 409);
     }
     const id = crypto.randomUUID();
-    const ext = (file.type.split("/")[1] || "webm").replace(/[^a-z0-9]/gi, "").slice(0, 8) || "webm";
+    // Remove MIME parameters such as ";codecs=opus" before deriving the extension.
+    const mimeType = String(file.type || "audio/webm").split(";")[0].trim().toLowerCase();
+    const ext = (mimeType.split("/")[1] || "webm").replace(/[^a-z0-9]/gi, "").slice(0, 8) || "webm";
     const audioKey = `recordings/${new Date().toISOString().slice(0, 10)}/${id}.${ext}`;
-    await putAudio(env, audioKey, await file.arrayBuffer(), file.type || "audio/webm");
+    await putAudio(env, audioKey, await file.arrayBuffer(), mimeType);
     const now = new Date().toISOString();
     try {
       await env.DB.prepare(`INSERT INTO recordings (id, album_id, question_index, participant_label, participant_name, is_anonymous, recipient_name, duration_seconds, audio_key, mime_type, file_size_bytes, is_demo, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`)
-        .bind(id, album, q, pid, name, anon ? 1 : 0, recipient, duration, audioKey, file.type || "audio/webm", file.size, now).run();
+        .bind(id, album, q, pid, name, anon ? 1 : 0, recipient, duration, audioKey, mimeType, file.size, now).run();
     } catch (e) {
-      // Leave no orphaned audio if the metadata insert fails.
       try { const { deleteAudio } = await import("./_lib/s3.js"); await deleteAudio(env, audioKey); } catch {}
       throw e;
     }
