@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>ONEderland Gala 2026 – Voice Guestbook</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Monoton&family=Bricolage+Grotesque:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    
+      <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="wrap">
+      <nav class="top">
+        <button class="logo" data-go="home">ONEderland ’26</button>
+        <div class="row">
+          <button class="pill" data-go="listen">Listen</button
+          ><button class="pill" data-go="progress">Progress</button
+          ><button class="pill" data-go="home" data-scroll="albums">
+            Albums
+          </button>
+        </div>
+      </nav>
+
+      <!-- HOME -->
+      <section id="home" class="view on">
+        <div class="hero">
+          <div>
+            <h1 class="neon">YOUR VOICE IS PART OF THE STORY.</h1>
+            <p class="lead">
+              Don’t just attend the Gala. Leave something behind.
+            </p>
+            <p>
+              Some stories deserve to be remembered. Some secrets deserve to be
+              spilled. Some messages are meant for the future.
+            </p>
+            <div class="cta">
+              <button class="btn" data-go="home" data-scroll="albums">
+                START RECORDING</button
+              ><button class="btn ghost" data-go="listen">
+                LISTEN TO THE ARCHIVE</button
+              ><button class="btn ghost" data-go="progress">
+                See progress
+              </button>
+            </div>
+            <div class="count">
+              <div><b>70</b><span>participants</span></div>
+              <div><b>4</b><span>albums</span></div>
+              <div><b>280</b><span>expected recordings</span></div>
+            </div>
+            <div class="wave" id="heroWave" aria-hidden="true"></div>
+          </div>
+          <div class="stage" aria-hidden="true">
+            <div class="notes" id="notes"></div>
+            <div class="ballw">
+              <div class="cord inline-style-1"></div>
+              <div class="ball"></div>
+            </div>
+          </div>
+        </div>
+        <h2 class="sect-t neon t" id="albums">PICK YOUR ALBUM</h2>
+        <div class="albums" id="albumCards"></div>
+        <p class="hint inline-style-2">
+          ONEderland Enterprise Gala · Saturday, 12 December 2026 · 80s R&amp;B
+          &amp; Urban Pop
+        </p>
+      </section>
+
+      <!-- RECORD -->
+      <section id="record" class="view">
+        <button class="pill" data-go="home">‹ Back to albums</button>
+        <div class="rec-grid inline-style-3">
+          <div class="panel rhead" id="recInfo"></div>
+          <div class="panel deck" id="deck">
+            <svg class="cass" viewBox="0 0 360 200" aria-hidden="true">
+              <rect
+                class="cass-body"
+                x="6"
+                y="6"
+                width="348"
+                height="188"
+                rx="16"
+                fill="#142a28"
+                stroke="#2f5f5a"
+                stroke-width="3"
+              />
+              <rect
+                x="30"
+                y="22"
+                width="300"
+                height="50"
+                rx="8"
+                id="cLabel"
+                fill="var(--pink)"
+              />
+              <text
+                x="180"
+                y="54"
+                text-anchor="middle"
+                font-family="Monoton,Impact,sans-serif"
+                font-size="22"
+                fill="#fff"
+                id="cTitle"
+              >
+                SIDE A
+              </text>
+              <rect
+                x="70"
+                y="92"
+                width="220"
+                height="62"
+                rx="31"
+                fill="#071110"
+                stroke="#2f5f5a"
+              />
+              <g class="reel">
+                <circle cx="112" cy="123" r="20" fill="#e8f5f3" />
+                <path
+                  d="M112 103v40M92 123h40M98 109l28 28M126 109l-28 28"
+                  stroke="#071110"
+                  stroke-width="3"
+                />
+              </g>
+              <g class="reel">
+                <circle cx="248" cy="123" r="20" fill="#e8f5f3" />
+                <path
+                  d="M248 103v40M228 123h40M234 109l28 28M262 109l-28 28"
+                  stroke="#071110"
+                  stroke-width="3"
+                />
+              </g>
+              <path
+                d="M60 194l22-26h196l22 26z"
+                fill="#0b1b19"
+                stroke="#2f5f5a"
+              />
+            </svg>
+            <svg class="vu" viewBox="0 0 150 80" aria-label="VU meter">
+              <path
+                d="M15 70A60 60 0 0 1 135 70"
+                fill="none"
+                stroke="var(--teal)"
+                stroke-width="6"
+                stroke-dasharray="70 12 40"
+                opacity=".8"
+              />
+              <path
+                d="M118 36A60 60 0 0 1 135 70"
+                fill="none"
+                stroke="var(--pink)"
+                stroke-width="6"
+              />
+              <line
+                id="needle"
+                x1="75"
+                y1="72"
+                x2="30"
+                y2="45"
+                stroke="#fff"
+                stroke-width="2.5"
+                stroke-linecap="round"
+               
+              / class="inline-style-4">
+              <circle cx="75" cy="72" r="5" fill="#fff" />
+            </svg>
+            <div class="timer" id="timer" aria-live="off">00:00</div>
+            <canvas id="cv" width="420" height="80" aria-hidden="true"></canvas>
+            <span class="badge" id="modeBadge">Mic ready</span>
+            <div class="row" id="ctrl"></div>
+            <p class="hint" id="recHint">
+              Tap the mic and talk for 30–60 seconds.
+            </p>
+            <audio id="aud" controls hidden class="inline-style-5"></audio>
+          </div>
+        </div>
+      </section>
+
+      <!-- DONE -->
+      <section id="done" class="view">
+        <div class="done panel">
+          <div
+            class="ball inline-style-6"
+           
+          ></div>
+          <h2 class="neon">YOUR VOICE IS NOW PART OF THE ARCHIVE.</h2>
+          <p id="doneMsg" class="inline-style-7"></p>
+          <div class="row inline-style-8">
+            <button class="btn" id="again">RECORD ANOTHER</button
+            ><button class="btn ghost" data-go="progress">VIEW PROGRESS</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LISTEN -->
+      <section id="listen" class="view">
+        <div
+          class="hero inline-style-9"
+         
+        >
+          <div>
+            <h1 class="neon">YOUR VOICE IS PART OF THE STORY.</h1>
+            <p class="lead">
+              Don’t just attend the Gala. Leave something behind.
+            </p>
+            <p>
+              Some stories deserve to be remembered. Some secrets deserve to be
+              spilled. Some messages are meant for the future.
+            </p>
+            <div class="cta">
+              <button class="btn" id="playAll">▶ PLAY THE WHOLE ARCHIVE</button>
+            </div>
+          </div>
+        </div>
+        <h2 class="sect-t neon">DEAR RECIPIENT…</h2>
+        <div class="panel">
+          <p class="hint inline-style-10">
+            Is there a message with your name on it? Type your name, then press
+            play.
+          </p>
+          <input
+            type="text"
+            id="rcSearch"
+            placeholder="Type your name…"
+            autocomplete="off"
+            aria-label="Search messages by recipient name"
+          />
+          <div class="chips" id="rcChips"></div>
+        </div>
+        <h2 class="sect-t neon t">PRESS PLAY ON AN ALBUM</h2>
+        <div class="albums" id="listenCards"></div>
+      </section>
+
+      <!-- PLAYER -->
+      <section id="player" class="view">
+        <button class="pill" data-go="listen">‹ Back to albums</button>
+        <div class="rec-grid inline-style-3">
+          <div class="panel rhead">
+            <div id="plInfo"></div>
+            <div
+              class="lib inline-style-11"
+              id="plTracks"
+             
+            ></div>
+          </div>
+          <div class="panel deck" id="lDeck">
+            <svg class="cass" viewBox="0 0 360 200" aria-hidden="true">
+              <rect
+                class="cass-body"
+                x="6"
+                y="6"
+                width="348"
+                height="188"
+                rx="16"
+                fill="#142a28"
+                stroke="#2f5f5a"
+                stroke-width="3"
+              />
+              <rect
+                x="30"
+                y="22"
+                width="300"
+                height="50"
+                rx="8"
+                id="lLabel"
+                fill="#8b3ffb"
+              />
+              <text
+                x="180"
+                y="54"
+                text-anchor="middle"
+                font-family="Monoton,Impact,sans-serif"
+                font-size="22"
+                fill="#fff"
+                id="lTitle"
+              >
+                SIDE A
+              </text>
+              <rect
+                x="70"
+                y="92"
+                width="220"
+                height="62"
+                rx="31"
+                fill="#071110"
+                stroke="#2f5f5a"
+              />
+              <g class="reel">
+                <circle cx="112" cy="123" r="20" fill="#e8f5f3" />
+                <path
+                  d="M112 103v40M92 123h40M98 109l28 28M126 109l-28 28"
+                  stroke="#071110"
+                  stroke-width="3"
+                />
+              </g>
+              <g class="reel">
+                <circle cx="248" cy="123" r="20" fill="#e8f5f3" />
+                <path
+                  d="M248 103v40M228 123h40M234 109l28 28M262 109l-28 28"
+                  stroke="#071110"
+                  stroke-width="3"
+                />
+              </g>
+              <path
+                d="M60 194l22-26h196l22 26z"
+                fill="#0b1b19"
+                stroke="#2f5f5a"
+              />
+            </svg>
+            <svg class="vu" viewBox="0 0 150 80" aria-label="VU meter">
+              <path
+                d="M15 70A60 60 0 0 1 135 70"
+                fill="none"
+                stroke="var(--teal)"
+                stroke-width="6"
+                stroke-dasharray="70 12 40"
+                opacity=".8"
+              />
+              <path
+                d="M118 36A60 60 0 0 1 135 70"
+                fill="none"
+                stroke="var(--pink)"
+                stroke-width="6"
+              />
+              <line
+                id="lNeedle"
+                x1="75"
+                y1="72"
+                x2="30"
+                y2="45"
+                stroke="#fff"
+                stroke-width="2.5"
+                stroke-linecap="round"
+               
+              / class="inline-style-4">
+              <circle cx="75" cy="72" r="5" fill="#fff" />
+            </svg>
+            <div class="timer" id="lTimer">00:00</div>
+            <p id="lNow" class="inline-style-12">
+              Press play to start listening.
+            </p>
+            <canvas
+              id="lcv"
+              width="420"
+              height="80"
+              aria-hidden="true"
+            ></canvas>
+            <div class="row" id="lCtrl"></div>
+            <p class="hint" id="lHint"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="progress" class="view">
+        <h2 class="sect-t neon t">THE ARCHIVE SO FAR</h2>
+        <div class="panel">
+          <div id="pgStats" class="stats"></div>
+          <div class="bar"><i id="pgBar"></i></div>
+          <h3 class="inline-style-13">Album progress</h3>
+          <div id="pgAlbums"></div>
+          <h3 class="inline-style-13">Participants (70 slots)</h3>
+          <div class="pgrid" id="pgPeople"></div>
+        </div>
+      </section>
+</div>
+<script>
+      "use strict";
+      /* ---------- DATA ---------- */
+      const ALBUMS = [
+        {
+          id: "exp",
+          n: "01",
+          name: "EXPERIENCE",
+          head: "MAKE TONIGHT LEGENDARY.",
+          c1: "#8b3ffb",
+          c2: "#1f4fd8",
+          glow: "#8b3ffb88",
+          desc: "The best moments shouldn’t just live in our memories. What’s your favourite moment tonight? The unexpected, the ridiculous, the unforgettable.",
+          q: [
+            "What’s your favourite memory from your journey at ONEderland?",
+            "What’s the funniest moment you’ve experienced with the team?",
+            "What was your first impression when you joined ONEderland?",
+            "If you could relive one moment here, which would it be?",
+          ],
+        },
+        {
+          id: "sec",
+          n: "02",
+          name: "SECRET OF GALA",
+          head: "PSST… BETWEEN US.",
+          c1: "#ff2e93",
+          c2: "#8b3ffb",
+          glow: "#ff2e9388",
+          anon: true,
+          desc: "No names needed. No judgement here. A confession? A hot take? Something you’ve been dying to say? This is your moment.",
+          q: [
+            "What’s one thing you’ve always wanted to say but never had the chance?",
+            "What’s a secret workplace confession you’re ready to share?",
+            "What’s something people might be surprised to know about you?",
+            "What’s one thing that happens behind the scenes that nobody knows?",
+          ],
+        },
+        {
+          id: "new",
+          n: "03",
+          name: "NEW TRACK FOR 2027",
+          head: "DEAR FUTURE ME…",
+          c1: "#17d3c4",
+          c2: "#1f4fd8",
+          glow: "#17d3c488",
+          desc: "A new year. A new chapter. A whole new soundtrack. Make a prediction, set an intention, or leave a message for the person you’ll become in 2027.",
+          q: [
+            "What’s one thing you want to achieve in 2027?",
+            "What would you tell your future self one year from now?",
+            "What’s your biggest prediction for ONEderland in 2027?",
+            "If 2027 had a title, what would you call it?",
+          ],
+        },
+        {
+          id: "bhd",
+          n: "04",
+          name: "WHO IS BEHIND YOUR BACK?",
+          head: "WE KNOW YOU KNOW SOMEONE.",
+          c1: "#ff2e93",
+          c2: "#1f4fd8",
+          glow: "#1f4fd888",
+          desc: "Who’s your office partner in crime? Your unofficial therapist? Your behind-the-scenes lifesaver? Give someone their flowers.",
+          q: [
+            "Who has always had your back at work, and why?",
+            "Who makes even the toughest working days better?",
+            "Who deserves more appreciation than they usually receive?",
+            "Give a shout-out to someone who made your journey special.",
+          ],
+        },
+      ];
+      const CAP = 70,
+        PEOPLE = 70,
+        KEY = "onederland-guestbook-v1";
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)];
+      let recs = [];
+      async function loadRemote() {
+        const response = await fetch("/api/recordings", { cache: "no-store" });
+        if (!response.ok) throw new Error("Could not load the guestbook archive.");
+        const payload = await response.json();
+        recs = (payload.recordings || []).map(r => ({ ...r, data: r.audioUrl || null }));
+      }
+      function save() { /* Production recordings are persisted by the API, never localStorage. */ }
+      const fmt = (s) =>
+        String(Math.floor(s / 60)).padStart(2, "0") +
+        ":" +
+        String(s % 60).padStart(2, "0");
+      const countAlbum = (id) => recs.filter((r) => r.album === id).length;
+      const guests = () => [
+        ...new Set(recs.filter((r) => r.pid).map((r) => r.pid)),
+      ];
+
+      /* ---------- NAV ---------- */
+      function go(v, scroll) {
+        $$(".view").forEach((e) => e.classList.toggle("on", e.id === v));
+        if (v === "progress") renderProgress();
+        if (v === "listen") renderListen();
+        if (v !== "record") stopAll();
+        if (v !== "player") stopL();
+        window.scrollTo(0, 0);
+        if (scroll)
+          setTimeout(
+            () =>
+              document
+                .getElementById(scroll)
+                .scrollIntoView({ behavior: "smooth" }),
+            60,
+          );
+      }
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-go]");
+        if (b) go(b.dataset.go, b.dataset.scroll);
+      });
+
+      /* ---------- LANDING ---------- */
+      (function () {
+        const w = $("#heroWave");
+        for (let i = 0; i < 46; i++) {
+          const b = document.createElement("i");
+          b.style.animationDelay = -Math.random() * 1.1 + "s";
+          b.style.animationDuration = 0.7 + Math.random() * 0.9 + "s";
+          w.appendChild(b);
+        }
+        const n = $("#notes"),
+          sy = ["♪", "♫", "♬", "✦"];
+        for (let i = 0; i < 9; i++) {
+          const s = document.createElement("span");
+          s.textContent = sy[i % 4];
+          s.style.left = 5 + i * 10 + "%";
+          s.style.bottom = "10px";
+          s.style.animationDelay = i * 0.8 + "s";
+          s.style.color = ["#17d3c4", "#ff2e93", "#8b3ffb"][i % 3];
+          n.appendChild(s);
+        }
+      })();
+      function renderCards() {
+        $("#albumCards").innerHTML = ALBUMS.map(
+          (a, i) =>
+            `<button class="album" data-i="${i}" style="--c1:${a.c1};--c2:${a.c2};--glow:${a.glow}"><span class="n">${a.n}</span><h3>${a.name}</h3><p>${a.head}</p><span class="st">${countAlbum(a.id)} / ${CAP} recorded</span></button>`,
+        ).join("");
+        $$(".album").forEach(
+          (b) => (b.onclick = () => openAlbum(+b.dataset.i)),
+        );
+      }
+
+      /* ---------- RECORDER ---------- */
+      let cur = null,
+        qi = 0,
+        anon = false,
+        st = "idle",
+        stream = null,
+        mr = null,
+        chunks = [],
+        sim = false,
+        tick = null,
+        secs = 0,
+        blobUrl = null,
+        take = null,
+        actx = null,
+        analyser = null,
+        raf = null,
+        level = 0;
+      const MAX = 60;
+      function openAlbum(i) {
+        cur = ALBUMS[i];
+        qi = 0;
+        anon = !!cur.anon;
+        resetTake();
+        go("record");
+        const a = cur;
+        $("#cTitle").textContent =
+          a.name.length > 14 ? a.n + " · SIDE A" : a.name;
+        $("#cLabel").setAttribute("fill", a.c1);
+        $("#recInfo").innerHTML =
+          `<span class="badge">Album ${a.n}</span><h2 class="neon">${a.head}</h2><p>${a.desc}</p>
+ <div class="qs" role="group" aria-label="Pick a question">${a.q.map((q, j) => `<button class="q" data-q="${j}" aria-pressed="${j === 0}"><small>Question ${j + 1}</small>${q}</button>`).join("")}</div>
+ <label class="f" for="nm">Your name <span class="inline-style-14">(optional)</span></label>
+ <input type="text" id="nm" maxlength="30" placeholder="e.g. Putu from Finance" autocomplete="off">
+ <label class="f" for="rc">Dear… <span class="inline-style-14">(optional: who should hear this?)</span></label>
+ <input type="text" id="rc" maxlength="40" placeholder="${a.id === "bhd" ? "Who deserves these flowers?" : "e.g. Komang"}" autocomplete="off">
+ <p class="hint inline-style-15">Messages with a name appear under “Dear recipient” in the listening room.</p>
+ ${a.anon ? `<div class="tog"><button id="anonT" role="switch" aria-checked="${anon}" aria-label="Record anonymously"></button><span>Record anonymously <span class="hint">(no name is saved)</span></span></div>` : ""}`;
+        $$(".q").forEach(
+          (b) =>
+            (b.onclick = () => {
+              qi = +b.dataset.q;
+              $$(".q").forEach((x) => x.setAttribute("aria-pressed", x === b));
+            }),
+        );
+        const t = $("#anonT");
+        if (t) {
+          t.onclick = () => {
+            anon = !anon;
+            t.setAttribute("aria-checked", anon);
+            $("#nm").disabled = anon;
+          };
+        }
+        draw();
+      }
+      function resetTake() {
+        stopAll();
+        take = null;
+        secs = 0;
+        st = "idle";
+        $("#timer").textContent = "00:00";
+        $("#aud").hidden = true;
+        $("#aud").removeAttribute("src");
+        $("#deck").classList.remove("recording");
+        $("#recHint").textContent = "Tap the mic and talk for 30–60 seconds.";
+        $("#modeBadge").textContent = "Mic ready";
+        $("#modeBadge").className = "badge";
+        ctrls();
+      }
+      function stopAll() {
+        clearInterval(tick);
+        cancelAnimationFrame(raf);
+        if (mr && mr.state === "recording") {
+          mr.onstop = null;
+          mr.stop();
+        }
+        if (stream) {
+          stream.getTracks().forEach((t) => t.stop());
+          stream = null;
+        }
+      }
+      function ctrls() {
+        const c = $("#ctrl");
+        if (st === "idle")
+          ((c.innerHTML = `<button class="mic" id="micB" aria-label="Start recording"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" stroke="#fff" stroke-width="2" fill="none"/></svg></button>`),
+            ($("#micB").onclick = start));
+        if (st === "rec")
+          ((c.innerHTML = `<button class="btn" id="stopB">■ STOP</button>`),
+            ($("#stopB").onclick = stop));
+        if (st === "review")
+          ((c.innerHTML = `<button class="btn ghost" id="pv">▶ PLAY PREVIEW</button><button class="btn ghost" id="rr">↺ RE-RECORD</button><button class="btn" id="sv">SAVE RECORDING</button>`),
+            (($("#pv").onclick = () => playTake()),
+            ($("#rr").onclick = resetTake),
+            ($("#sv").onclick = saveRec)));
+      }
+      async function start() {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          sim = false;
+          actx = new (window.AudioContext || window.webkitAudioContext)();
+          analyser = actx.createAnalyser();
+          analyser.fftSize = 128;
+          actx.createMediaStreamSource(stream).connect(analyser);
+          chunks = [];
+          mr = new MediaRecorder(stream);
+          mr.ondataavailable = (e) => chunks.push(e.data);
+          mr.onstop = () => {
+            const b = new Blob(chunks, { type: mr.mimeType || "audio/webm" });
+            take = { blob: b, sim: false };
+            $("#aud").src = blobUrl = URL.createObjectURL(b);
+          };
+          mr.start();
+          $("#modeBadge").textContent = "Live microphone";
+        } catch (e) {
+          sim = true;
+          $("#modeBadge").textContent = "Simulation mode · no microphone";
+          $("#modeBadge").className = "badge sim";
+        }
+        st = "rec";
+        secs = 0;
+        $("#deck").classList.add("recording");
+        $("#recHint").textContent = sim
+          ? "Simulated take: pretend you’re talking!"
+          : "Recording… tap stop when you’re done.";
+        ctrls();
+        tick = setInterval(() => {
+          secs++;
+          $("#timer").textContent = fmt(secs);
+          if (secs >= MAX) stop();
+        }, 1000);
+        loop();
+      }
+      function stop() {
+        clearInterval(tick);
+        cancelAnimationFrame(raf);
+        $("#deck").classList.remove("recording");
+        if (!sim && mr && mr.state === "recording") {
+          mr.stop();
+          stream.getTracks().forEach((t) => t.stop());
+          stream = null;
+          $("#aud").hidden = false;
+        } else take = { sim: true };
+        st = "review";
+        $("#recHint").textContent =
+          "Happy with it? Preview, re-record or save.";
+        $("#needle").style.transform = "rotate(-40deg)";
+        ctrls();
+      }
+      function loop() {
+        const cv = $("#cv"),
+          g = cv.getContext("2d"),
+          W = cv.width,
+          H = cv.height;
+        const f = () => {
+          g.clearRect(0, 0, W, H);
+          const N = 48,
+            bw = W / N;
+          let d = new Uint8Array(N),
+            sum = 0;
+          if (!sim && analyser) {
+            const a = new Uint8Array(analyser.frequencyBinCount);
+            analyser.getByteFrequencyData(a);
+            for (let i = 0; i < N; i++) d[i] = a[i % a.length];
+          } else
+            for (let i = 0; i < N; i++)
+              d[i] =
+                60 +
+                Math.abs(Math.sin(Date.now() / 230 + i * 0.6)) *
+                  140 *
+                  Math.random();
+          d.forEach((v, i) => {
+            sum += v;
+            const h = Math.max(3, (v / 255) * H * 0.95);
+            g.fillStyle = i % 2 ? "#ff2e93" : "#17d3c4";
+            g.fillRect(i * bw + 1, (H - h) / 2, bw - 3, h);
+          });
+          level = sum / N / 255;
+          $("#needle").style.transform = `rotate(${-50 + level * 110}deg)`;
+          raf = requestAnimationFrame(f);
+        };
+        f();
+      }
+      function draw() {
+        const g = $("#cv").getContext("2d");
+        g.clearRect(0, 0, 420, 80);
+        g.fillStyle = "#2b4340";
+        for (let i = 0; i < 48; i++) g.fillRect(i * 8.75 + 1, 37, 5.5, 6);
+      }
+      function tone(dur, after) {
+        const c = new (window.AudioContext || window.webkitAudioContext)(),
+          t = Math.min(dur, 4),
+          notes = [261, 329, 392, 523, 392, 329];
+        notes.forEach((f, i) => {
+          const o = c.createOscillator(),
+            g = c.createGain();
+          o.type = "triangle";
+          o.frequency.value = f;
+          o.connect(g);
+          g.connect(c.destination);
+          const s = c.currentTime + (i * t) / 6;
+          g.gain.setValueAtTime(0.0001, s);
+          g.gain.exponentialRampToValueAtTime(0.15, s + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, s + t / 6);
+          o.start(s);
+          o.stop(s + t / 6);
+        });
+        setTimeout(
+          () => {
+            c.close();
+            after && after();
+          },
+          t * 1000 + 100,
+        );
+      }
+      function playTake() {
+        if (take && take.sim) tone(secs || 3);
+        else $("#aud").play();
+      }
+      async function saveRec() {
+        if (countAlbum(cur.id) >= CAP) {
+          $("#recHint").textContent =
+            "This album is full: all 70 recordings are in.";
+          return;
+        }
+        const nm = $("#nm").value.trim(),
+          isAnon = cur.anon && anon;
+        let pid = null;
+        if (!isAnon) {
+          pid = nm || "Guest " + (guests().length + 1);
+          if (!guests().includes(pid) && guests().length >= PEOPLE)
+            pid = guests()[0];
+        }
+        if (take.sim || !take.blob) {
+          $("#recHint").textContent = "Please record a real voice message before saving.";
+          return;
+        }
+        const form = new FormData();
+        form.append("album", cur.id);
+        form.append("q", String(qi));
+        form.append("pid", pid || "");
+        form.append("name", isAnon ? "" : (nm || ""));
+        form.append("anon", String(isAnon));
+        form.append("duration", String(Math.max(secs, 1)));
+        form.append("recipient", ($("#rc").value || "").trim());
+        form.append("audio", take.blob, `guest-recording.${(take.blob.type || "audio/webm").includes("mp4") ? "mp4" : (take.blob.type || "audio/webm").includes("ogg") ? "ogg" : "webm"}`);
+        const response = await fetch("/api/recordings", { method: "POST", body: form });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) { $("#recHint").textContent = payload.error || "Could not save recording. Please try again."; return; }
+        const saved = { ...payload.recording, data: payload.recording.audioUrl };
+        recs.push(saved);
+        $("#doneMsg").textContent =
+          `Saved to Album ${cur.n}: ${cur.name} · ${fmt(saved.dur)}. ${CAP - countAlbum(cur.id)} slots left in this album.`;
+        go("done");
+      }
+      $("#again").onclick = () => {
+        go("home", null);
+        renderCards();
+      };
+
+      /* ---------- PROGRESS / ADMIN ---------- */
+      function stat(n, l) {
+        return `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+      }
+      function albumBars() {
+        return ALBUMS.map((a) => {
+          const c = countAlbum(a.id);
+          return `<div class="arow"><span>${a.n} ${a.name}</span><div class="bar"><i style="width:${(c / CAP) * 100}%"></i></div><span>${c}/${CAP}</span></div>`;
+        }).join("");
+      }
+      function renderProgress() {
+        const T = PEOPLE * 4,
+          d = recs.length,
+          p = Math.round((d / T) * 100);
+        $("#pgStats").innerHTML =
+          stat(guests().length + " / " + PEOPLE, "participants") +
+          stat(d, "recordings done") +
+          stat(Math.max(T - d, 0), "recordings remaining") +
+          stat(p + "%", "complete");
+        requestAnimationFrame(() => ($("#pgBar").style.width = p + "%"));
+        $("#pgAlbums").innerHTML = albumBars();
+        $("#pgPeople").innerHTML = peopleHtml(false);
+      }
+      function peopleHtml() {
+        const g = guests(),
+          out = [];
+        for (let i = 0; i < PEOPLE; i++) {
+          const id = g[i];
+          const rs = id
+            ? recs.filter((r) => r.pid === id).map((r) => r.album)
+            : [];
+          const n = new Set(rs).size;
+          out.push(
+            `<div class="pc ${n >= 4 ? "done" : n ? "part" : ""}"><b>${id || "Open slot"}</b><br>${n}/4 albums<div>${ALBUMS.map((a) => `<em class="${rs.includes(a.id) ? "on" : ""}"></em>`).join("")}</div></div>`,
+          );
+        }
+        return out.join("");
+      }
+/* ---------- LISTEN ---------- */
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      let L = {
+        a: null,
+        list: [],
+        i: -1,
+        on: false,
+        shuf: false,
+        h: null,
+        tok: 0,
+        t0: 0,
+        len: 0,
+        raf: null,
+      };
+      function renderListen() {
+        renderRecipients();
+        $("#listenCards").innerHTML = ALBUMS.map(
+          (a, i) =>
+            `<button class="album" data-l="${i}" style="--c1:${a.c1};--c2:${a.c2};--glow:${a.glow}"><span class="n">${a.n}</span><h3>${a.name}</h3><p>${a.head}</p><span class="st">▶ ${countAlbum(a.id)} tracks</span></button>`,
+        ).join("");
+        $$("#listenCards .album").forEach(
+          (b) => (b.onclick = () => openListen(+b.dataset.l, true)),
+        );
+      }
+      $("#playAll").onclick = () => openListen(-1, true);
+      const norm = (s) =>
+        String(s || "")
+          .trim()
+          .toLowerCase();
+      function recipients() {
+        const m = {};
+        recs.forEach((r) => {
+          if (!r.to) return;
+          const k = norm(r.to);
+          (m[k] = m[k] || { name: r.to, n: 0 }).n++;
+        });
+        return Object.values(m).sort(
+          (a, b) => b.n - a.n || a.name.localeCompare(b.name),
+        );
+      }
+      function renderRecipients() {
+        const q = norm($("#rcSearch").value),
+          all = recipients(),
+          list = q ? all.filter((x) => norm(x.name).includes(q)) : all,
+          el = $("#rcChips");
+        el.innerHTML = list.length
+          ? list
+              .map(
+                (x) =>
+                  `<button class="chip" data-to="${esc(norm(x.name))}">${esc(x.name)} <b>${x.n}</b></button>`,
+              )
+              .join("")
+          : `<p class="hint inline-style-16">${all.length ? "No message for that name yet. Check the spelling or try a nickname." : "No “Dear…” messages yet. Add a name when you record."}</p>`;
+        $$("#rcChips .chip").forEach(
+          (b) => (b.onclick = () => openRecipient(b.dataset.to)),
+        );
+      }
+      $("#rcSearch").oninput = renderRecipients;
+      function openRecipient(k) {
+        stopL();
+        L.a = null;
+        L.list = recs.filter((r) => norm(r.to) === k);
+        L.i = -1;
+        go("player");
+        const nm = L.list[0] ? L.list[0].to : k,
+          c = L.list.length;
+        $("#lTitle").textContent = "DEAR YOU";
+        $("#lLabel").setAttribute("fill", "#ff2e93");
+        $("#plInfo").innerHTML =
+          `<span class="badge">Dear recipient</span><h2 class="neon">DEAR ${esc(String(nm).toUpperCase())}…</h2><p>${c} message${c === 1 ? "" : "s"} ${c === 1 ? "is" : "are"} waiting for you. Press play to hear ${c === 1 ? "it" : "them"}.</p>`;
+        $("#lNow").textContent = "Press play to start listening.";
+        $("#lHint").textContent = "";
+        trackList();
+        ctlL();
+        if (c) playL(0);
+      }
+      function openListen(i, auto) {
+        stopL();
+        const A = i < 0 ? null : ALBUMS[i],
+          ord = (r) => ALBUMS.findIndex((a) => a.id === r.album);
+        L.a = A;
+        L.list = A
+          ? recs.filter((r) => r.album === A.id)
+          : recs.slice().sort((x, y) => ord(x) - ord(y));
+        L.i = -1;
+        go("player");
+        $("#lTitle").textContent = A
+          ? A.name.length > 14
+            ? A.n + " · SIDE A"
+            : A.name
+          : "ALL ALBUMS";
+        $("#lLabel").setAttribute("fill", A ? A.c1 : "#8b3ffb");
+        $("#plInfo").innerHTML = A
+          ? `<span class="badge">Album ${A.n}</span><h2 class="neon">${A.head}</h2><p>${A.desc}</p>`
+          : `<span class="badge">All 4 albums</span><h2 class="neon">YOUR VOICE IS PART OF THE STORY.</h2><p>Don’t just attend the Gala. Leave something behind. Every album plays in order, one voice after another.</p>`;
+        $("#lNow").textContent = "Press play to start listening.";
+        $("#lHint").textContent = "";
+        trackList();
+        ctlL();
+        if (auto && L.list.length) playL(0);
+      }
+      function trackList() {
+        const el = $("#plTracks");
+        el.innerHTML = L.list.length
+          ? L.list
+              .map((r, i) => {
+                const al = ALBUMS.find((a) => a.id === r.album);
+                return `<div class="li${i === L.i ? " now" : ""}"><button class="pl" data-k="${i}" aria-label="Play track ${i + 1}">▶</button><div><b>Track ${i + 1} · ${r.anon ? "Anonymous" : esc(r.name || "Guest")}</b><small>${L.a ? "" : al.name + " · "}${al.q[r.q]}</small></div><span class="badge">${fmt(r.dur)}</span></div>`;
+              })
+              .join("")
+          : '<p class="hint">No tracks here yet. Record one from the home page, or load demo recordings from Admin.</p>';
+        $$("#plTracks .pl").forEach(
+          (b) => (b.onclick = () => playL(+b.dataset.k)),
+        );
+        const n = el.querySelector(".now");
+        if (n) n.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+      function ctlL() {
+        const c = $("#lCtrl");
+        c.innerHTML = `<button class="ctl" id="pv2" aria-label="Previous track">⏮</button><button class="ctl big" id="pp" aria-label="${L.on ? "Stop" : "Play"}">${L.on ? "■" : "▶"}</button><button class="ctl" id="nx" aria-label="Next track">⏭</button><button class="ctl" id="sh" aria-pressed="${L.shuf}" aria-label="Shuffle">🔀</button>`;
+        $("#pv2").onclick = () => stepL(-1);
+        $("#nx").onclick = () => stepL(1);
+        $("#sh").onclick = () => {
+          L.shuf = !L.shuf;
+          ctlL();
+        };
+        $("#pp").onclick = () => {
+          if (L.on) {
+            stopL();
+          } else playL(L.i < 0 ? 0 : L.i);
+        };
+        if (!L.list.length)
+          $$("#lCtrl .ctl").forEach((b) => {
+            if (b.id !== "sh") b.disabled = true;
+          });
+      }
+      function cl(c) {
+        try {
+          const p = c.close();
+          p && p.catch && p.catch(() => {});
+        } catch (e) {}
+      }
+      function synth(dur, cb) {
+        const c = new (window.AudioContext || window.webkitAudioContext)(),
+          t = Math.min(dur, 6),
+          nt = [261, 329, 392, 523, 440, 392, 329, 261];
+        c.resume && c.resume();
+        nt.forEach((f, i) => {
+          const o = c.createOscillator(),
+            g = c.createGain();
+          o.type = "triangle";
+          o.frequency.value = f;
+          o.connect(g);
+          g.connect(c.destination);
+          const s = c.currentTime + (i * t) / nt.length;
+          g.gain.setValueAtTime(0.0001, s);
+          g.gain.exponentialRampToValueAtTime(0.15, s + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, s + t / nt.length);
+          o.start(s);
+          o.stop(s + t / nt.length);
+        });
+        const id = setTimeout(
+          () => {
+            cl(c);
+            cb();
+          },
+          t * 1000 + 150,
+        );
+        return {
+          stop() {
+            clearTimeout(id);
+            cl(c);
+          },
+        };
+      }
+      function stopL() {
+        L.tok++;
+        if (L.h) {
+          L.h.stop();
+          L.h = null;
+        }
+        L.on = false;
+        const d = $("#lDeck");
+        d && d.classList.remove("recording");
+        $("#lTimer").textContent = "00:00";
+        ctlL();
+        loopL();
+      }
+      function playL(i) {
+        if (!L.list.length) return;
+        stopL();
+        L.i = (i + L.list.length) % L.list.length;
+        const r = L.list[L.i],
+          tok = L.tok,
+          al = ALBUMS.find((a) => a.id === r.album);
+        L.on = true;
+        const next = () => {
+          if (tok === L.tok) stepL(1, true);
+        };
+        if (r.data) {
+          const a = new Audio(r.data);
+          a.onended = next;
+          a.onerror = next;
+          a.play().catch(next);
+          L.h = {
+            stop() {
+              a.pause();
+            },
+          };
+          L.len = r.dur;
+        } else {
+          L.h = synth(r.dur, next);
+          L.len = Math.min(r.dur, 6);
+        }
+        L.t0 = Date.now();
+        $("#lDeck").classList.add("recording");
+        $("#lLabel").setAttribute("fill", al.c1);
+        $("#lNow").innerHTML =
+          `<b>${r.anon ? "Anonymous" : esc(r.name || "Guest")}</b> · ${al.q[r.q]}`;
+        $("#lHint").textContent = r.sim
+          ? "Demo clip: simulated recordings play a short jingle."
+          : "Playing the original voice message.";
+        trackList();
+        ctlL();
+        loopL();
+      }
+      function stepL(d, auto) {
+        const n = L.list.length;
+        if (!n) return;
+        let j;
+        if (L.shuf && n > 1) {
+          do {
+            j = Math.floor(Math.random() * n);
+          } while (j === L.i);
+        } else {
+          j = L.i + d;
+          if (auto && j >= n) {
+            stopL();
+            L.i = -1;
+            trackList();
+            $("#lNow").textContent =
+              "That’s the whole playlist. Press play to hear it again.";
+            return;
+          }
+        }
+        playL(j);
+      }
+      function loopL() {
+        const cv = $("#lcv"),
+          g = cv.getContext("2d"),
+          W = cv.width,
+          H = cv.height;
+        cancelAnimationFrame(L.raf);
+        const f = () => {
+          g.clearRect(0, 0, W, H);
+          const N = 48,
+            bw = W / N;
+          let s = 0;
+          for (let i = 0; i < N; i++) {
+            const v = L.on
+              ? 60 +
+                Math.abs(Math.sin(Date.now() / 210 + i * 0.55)) *
+                  150 *
+                  (0.5 + Math.random() * 0.5)
+              : 12;
+            s += v;
+            const h = Math.max(3, (v / 255) * H * 0.95);
+            g.fillStyle = i % 2 ? "#ff2e93" : "#17d3c4";
+            g.fillRect(i * bw + 1, (H - h) / 2, bw - 3, h);
+          }
+          $("#lNeedle").style.transform =
+            `rotate(${-50 + (L.on ? (s / N / 255) * 110 : 0)}deg)`;
+          if (L.on) {
+            const el = Math.min((Date.now() - L.t0) / 1000, L.len);
+            $("#lTimer").textContent =
+              fmt(Math.floor(el)) + " / " + fmt(Math.floor(L.len));
+            L.raf = requestAnimationFrame(f);
+          }
+        };
+        f();
+      }
+      draw();
+      loadRemote().then(() => { renderCards(); }).catch(() => {
+        $("#albumCards").innerHTML = '<p class="hint">The online guestbook is temporarily unavailable. Please refresh in a moment.</p>';
+      });
+    </script>
+  </body>
+</html>

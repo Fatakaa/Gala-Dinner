@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091514">
+<title>ONEderland Gala 2026 — Voice Guestbook Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Bricolage+Grotesque:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#8b3ffb;--pink:#ff2e93;--teal:#17d3c4;--bg:#091514;
+  --blue:#1f4fd8;--ink:#f3fbfa;--mute:#9fb8b5;--card:#102321;--line:#1d3c39;
+  --display:'Monoton','Impact',sans-serif;--body:'Bricolage Grotesque',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;
+  background-image:radial-gradient(60vw 40vw at 85% -5%,#8b3ffb33,transparent),
+  radial-gradient(50vw 40vw at 0% 40%,#17d3c422,transparent),
+  radial-gradient(40vw 30vw at 100% 90%,#ff2e9322,transparent);
+}
+a{color:inherit}
+.wrap{max-width:1050px;margin:auto;padding:24px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 0 20px}
+.logo{font:400 19px var(--display);color:var(--teal);text-shadow:0 0 12px #17d3c477}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap}
+.navlinks a,.pill{border:1.5px solid var(--line);background:#0e1f1d;border-radius:99px;padding:8px 14px;text-decoration:none;font-weight:700;font-size:13px}
+.navlinks a:hover{border-color:var(--teal);color:var(--teal)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:24px;padding:35px 0 48px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+h1,h2,h3,p{margin-top:0}
+h1{font:400 clamp(38px,7vw,76px)/1.04 var(--display);text-shadow:0 0 7px var(--pink),0 0 24px #ff2e9388;margin:12px 0 18px}
+.lead{font-size:clamp(19px,2.5vw,24px);font-weight:800;line-height:1.25}
+.muted{color:var(--mute)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:14px;padding:14px 22px;font-weight:800;color:white;background:linear-gradient(100deg,var(--pink),var(--purple));box-shadow:0 8px 30px #ff2e9344}
+.btn.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal);box-shadow:none}
+.stage{height:300px;display:grid;place-items:center;position:relative}
+.ball{width:180px;height:180px;border-radius:50%;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 35% 30%,#fff 0,#cfd8ff 10%,#7a6bd8 35%,#2a1a66 80%);
+ box-shadow:0 0 60px #8b3ffb88,0 0 120px #ff2e9344;animation:sway 5s ease-in-out infinite}
+.ball:before{content:"";position:absolute;inset:0;border-radius:50%;
+ background:repeating-linear-gradient(0deg,#0006 0 2px,transparent 2px 14px),
+ repeating-linear-gradient(90deg,#0006 0 2px,transparent 2px 14px);background-size:100% 100%,28px 100%;animation:spin 6s linear infinite}
+.ball:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,#17d3c455,transparent 30%,#ff2e9355,transparent 60%,#8b3ffb66,transparent);animation:spin 5s linear infinite}
+.cord{position:absolute;top:0;width:2px;height:58px;background:#8aa}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes sway{50%{transform:translateY(8px) rotate(2deg)}}
+.section{margin:28px 0 44px}
+.section-title{font:400 clamp(25px,4vw,39px) var(--display);color:#fff;text-shadow:0 0 7px var(--teal),0 0 22px #17d3c477;margin-bottom:12px}
+.intro{max-width:700px;color:var(--mute);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:21px;position:relative;overflow:hidden}
+.album{min-height:190px}
+.album .num{font:400 35px var(--display);opacity:.9}
+.album h3{font-size:21px;line-height:1.1;margin:9px 0}
+.album p{color:#e2eeec;margin-bottom:0}
+.album:nth-child(1){background:linear-gradient(145deg,#8b3ffb,#1f4fd8)}
+.album:nth-child(2){background:linear-gradient(145deg,#ff2e93,#8b3ffb)}
+.album:nth-child(3){background:linear-gradient(145deg,#17a99f,#1f4fd8)}
+.album:nth-child(4){background:linear-gradient(145deg,#ff2e93,#1f4fd8)}
+.album:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-35px;bottom:-45px;border:18px solid #0002;box-shadow:inset 0 0 0 12px #0002}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step-no{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--purple));font-weight:800;font-size:18px;box-shadow:0 0 22px #ff2e9344}
+.step h3{margin:2px 0 5px;font-size:18px}
+.step p{color:var(--mute);margin:0;font-size:15px}
+.callout{border:1.5px solid var(--teal);border-radius:20px;padding:25px;background:linear-gradient(120deg,#17d3c412,#8b3ffb18);text-align:center}
+.callout h2{font:400 clamp(25px,4vw,38px) var(--display);text-shadow:0 0 8px var(--pink);margin-bottom:10px}
+.callout p{color:var(--mute);max-width:650px;margin:0 auto}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+footer{border-top:1px solid var(--line);padding:22px 0 8px;text-align:center;color:var(--mute);font-size:13px}
+footer strong{color:var(--teal)}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:20px}.stage{height:210px;order:-1}.ball{width:145px;height:145px}.grid,.steps{grid-template-columns:1fr}.wrap{padding:18px}.navlinks{width:100%}.navlinks a{flex:1;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">ONEderland ’26</div>
+    <div class="navlinks">
+      <a href="#albums">The albums</a><a href="#how">How to join</a><a href="#gala">Gala day</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Your Voice Guestbook · The participation guide</div>
+      <h1>YOUR VOICE IS PART OF THE STORY.</h1>
+      <p class="lead">Don’t just attend the Gala. Leave something behind.</p>
+      <p class="muted">A favourite memory, a hilarious moment, a little confession, a shout-out, or a message to your future self — we want to hear it.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#how">LET’S GET RECORDING</a>
+        <!-- Replace # with your live Voice Guestbook URL before sharing. -->
+        <a class="btn ghost" href="./" target="_blank" rel="noopener">OPEN VOICE GUESTBOOK ↗</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true"><div class="cord"></div><div class="ball"></div></div>
+  </header>
+
+  <section class="section" id="albums">
+    <h2 class="section-title">PICK YOUR ALBUM</h2>
+    <p class="intro">There are four albums to explore. Choose a question, speak from the heart, and make your recording part of our shared story.</p>
+    <div class="grid">
+      <article class="card album"><div class="num">01</div><h3>EXPERIENCE</h3><p>What’s your favourite ONEderland memory? Share the funny, unexpected, and unforgettable moments.</p></article>
+      <article class="card album"><div class="num">02</div><h3>SECRET OF GALA</h3><p>A confession, a hot take, or something you’ve always wanted to say. Record anonymously if you prefer.</p></article>
+      <article class="card album"><div class="num">03</div><h3>NEW TRACK FOR 2027</h3><p>Leave a wish, prediction, intention, or message for your future self and ONEderland in 2027.</p></article>
+      <article class="card album"><div class="num">04</div><h3>WHO IS BEHIND YOUR BACK?</h3><p>Give someone their flowers. Share a shout-out for the colleague who made your journey special.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2 class="section-title">HOW TO LEAVE YOUR VOICE</h2>
+    <p class="intro">It only takes a few minutes. Follow these steps to add your recording to the archive.</p>
+    <div class="card">
+      <div class="steps">
+        <div class="step"><div class="step-no">1</div><div><h3>Open the Voice Guestbook</h3><p>Use the Voice Guestbook link shared with this guide.</p></div></div>
+        <div class="step"><div class="step-no">2</div><div><h3>Choose your album</h3><p>Explore the four themes and select the one you want to contribute to.</p></div></div>
+        <div class="step"><div class="step-no">3</div><div><h3>Pick a question</h3><p>Choose one of the prompts. Add your name if you want, and a recipient if your message is for someone.</p></div></div>
+        <div class="step"><div class="step-no">4</div><div><h3>Record your message</h3><p>Tap the microphone and speak for around 30–60 seconds. Allow microphone access when your browser asks.</p></div></div>
+        <div class="step"><div class="step-no">5</div><div><h3>Preview and save</h3><p>Listen to your recording. Happy with it? Press SAVE RECORDING. If not, re-record and try again.</p></div></div>
+        <div class="step"><div class="step-no">6</div><div><h3>Try another album</h3><p>We encourage everyone to contribute to all four albums so the archive captures every side of our team.</p></div></div>
+      </div>
+    </div>
+    <p class="note">Tip: Find a reasonably quiet spot, speak clearly, and keep it natural. There’s no need to overthink it.</p>
+  </section>
+
+  <section class="section" id="gala">
+    <div class="callout">
+      <div class="eyebrow">Save your voice for the big night</div>
+      <h2>WE’LL PRESS PLAY ON GALA DAY.</h2>
+      <p>Your saved voice messages will be part of the ONEderland audio archive, ready for everyone to listen to together at the Gala on <strong>Saturday, 12 December 2026</strong>.</p>
+      <p style="margin-top:14px;color:var(--ink);font-weight:800">Your voice. Your story. Our ONEderland.</p>
+    </div>
+  </section>
+
+  <footer>
+    <strong>ONEderland Enterprise Gala 2026</strong><br>
+    Saturday, 12 December 2026 · 80s R&amp;B &amp; Urban Pop
+  </footer>
+</div>
+</body>
+</html>
