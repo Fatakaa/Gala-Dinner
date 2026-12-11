@@ -369,6 +369,22 @@
         </div>
       </section>
 </div>
+
+    <dialog id="accessDialog" class="access-dialog" aria-labelledby="accessTitle">
+      <form id="accessForm" class="access-form">
+        <p class="access-kicker">ONEDERLAND · PRIVATE ARCHIVE</p>
+        <h2 id="accessTitle">GUEST ACCESS</h2>
+        <p id="accessDescription" class="access-description"></p>
+        <label for="accessPassword">Password</label>
+        <input id="accessPassword" name="password" type="password" autocomplete="current-password" required />
+        <p id="accessError" class="access-error" role="alert" aria-live="polite"></p>
+        <div class="access-actions">
+          <button id="accessCancel" class="pill" type="button">Cancel</button>
+          <button class="btn" type="submit">Continue</button>
+        </div>
+      </form>
+    </dialog>
+
 <script>
       "use strict";
       /* ---------- DATA ---------- */
