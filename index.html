@@ -20,8 +20,11 @@
       <nav class="top">
         <button class="logo" data-go="home">ONEderland ’26</button>
         <div class="row">
-          <a class="pill" href="guide.html" style="text-decoration:none">How to join</a>
-          <button class="pill" data-go="home" data-scroll="albums">Albums</button>
+          <button class="pill" data-go="listen">Listen</button
+          ><button class="pill" data-go="progress">Progress</button
+          ><button class="pill" data-go="home" data-scroll="albums">
+            Albums
+          </button>
         </div>
       </nav>
 
@@ -39,7 +42,11 @@
             </p>
             <div class="cta">
               <button class="btn" data-go="home" data-scroll="albums">
-                START RECORDING
+                START RECORDING</button
+              ><button class="btn ghost" data-go="listen">
+                LISTEN TO THE ARCHIVE</button
+              ><button class="btn ghost" data-go="progress">
+                See progress
               </button>
             </div>
             <div class="count">
@@ -184,7 +191,8 @@
           <h2 class="neon">YOUR VOICE IS NOW PART OF THE ARCHIVE.</h2>
           <p id="doneMsg" class="inline-style-7"></p>
           <div class="row inline-style-8">
-            <button class="btn" id="again">RECORD ANOTHER</button>
+            <button class="btn" id="again">RECORD ANOTHER</button
+            ><button class="btn ghost" data-go="progress">VIEW PROGRESS</button>
           </div>
         </div>
       </section>
