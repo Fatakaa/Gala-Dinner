@@ -1,14 +1,34 @@
-import { json } from "./_lib/auth.js";
+import { json, isAdmin } from "./_lib/auth.js";
+import { hasAccess } from "./_lib/access.js";
 import { putAudio } from "./_lib/s3.js";
 const ALBUMS = new Set(["exp", "sec", "new", "bhd"]);
 const MAX_AUDIO = 25 * 1024 * 1024;
 function mapRow(r) {
   return { id: r.id, album: r.album_id, q: r.question_index, pid: r.participant_label, name: r.participant_name, anon: !!r.is_anonymous, dur: r.duration_seconds, sim: !!r.is_demo, to: r.recipient_name, audioUrl: r.audio_key ? `/api/audio/${encodeURIComponent(r.id)}` : null, createdAt: r.created_at };
 }
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
   try {
-    const { results = [] } = await env.DB.prepare(`SELECT id, album_id, question_index, participant_label, participant_name, is_anonymous, recipient_name, duration_seconds, audio_key, is_demo, created_at FROM recordings WHERE is_demo = 0 ORDER BY created_at ASC`).all();
-    return json({ recordings: results.map(mapRow) });
+    // The public summary exposes aggregate counts only, never names or recording metadata.
+    if (new URL(request.url).searchParams.get("summary") === "1") {
+      const { results = [] } = await env.DB.prepare("SELECT album_id, COUNT(*) AS total FROM recordings WHERE is_demo = 0 GROUP BY album_id").all();
+      const counts = { exp: 0, sec: 0, new: 0, bhd: 0 };
+      for (const row of results) if (Object.prototype.hasOwnProperty.call(counts, row.album_id)) counts[row.album_id] = Number(row.total) || 0;
+      return json({ counts });
+    }
+    const admin = await isAdmin(request, env);
+    const listenAccess = admin || await hasAccess(request, env, ["listen"]);
+    const progressAccess = admin || await hasAccess(request, env, ["progress"]);
+    if (!listenAccess && !progressAccess) return json({ error: "Password required." }, 401);
+    if (listenAccess) {
+      const { results = [] } = await env.DB.prepare(`SELECT id, album_id, question_index, participant_label, participant_name, is_anonymous, recipient_name, duration_seconds, audio_key, is_demo, created_at FROM recordings WHERE is_demo = 0 ORDER BY created_at ASC`).all();
+      const recordings = results.map(mapRow);
+      // The Listen password does not expose participant labels used by the Progress view.
+      if (!admin) for (const recording of recordings) delete recording.pid;
+      return json({ recordings });
+    }
+    // Progress receives only the fields needed to build its participant/album matrix.
+    const { results = [] } = await env.DB.prepare(`SELECT album_id, participant_label FROM recordings WHERE is_demo = 0 ORDER BY created_at ASC`).all();
+    return json({ recordings: results.map(r => ({ album: r.album_id, pid: r.participant_label })) });
   } catch (e) { return json({ error: "Could not load recordings." }, 500); }
 }
 export async function onRequestPost({ request, env }) {

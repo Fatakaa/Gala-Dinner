@@ -968,3 +968,26 @@
 .inline-style-18 { margin-top: 22px; justify-content: flex-start }
 .inline-style-19 { margin-top: 10px }
 .inline-style-20 { margin:24px 0 8px }
+
+
+/* Scoped password gate for Listen and Progress */
+.access-dialog {
+  width: min(92vw, 440px);
+  max-width: 440px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0;
+  color: var(--ink);
+  background: #102321;
+  box-shadow: 0 24px 90px #000b, 0 0 35px #8b3ffb33;
+}
+.access-dialog::backdrop { background: #020807d9; backdrop-filter: blur(6px); }
+.access-card { display: grid; gap: 12px; padding: 26px; }
+.access-card h2 { font-size: 25px; }
+.access-card p { margin: 0; color: var(--mute); }
+.access-card label { font-weight: 700; }
+.access-card input { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; background: #071514; }
+.access-card .access-error { min-height: 22px; color: #ff8ab9; font-size: 14px; }
+.access-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.access-actions .btn { padding: 11px 20px; font-size: 14px; }
+.access-actions button:disabled { opacity: .55; cursor: wait; }

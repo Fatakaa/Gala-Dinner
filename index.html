@@ -238,7 +238,7 @@
 
       <!-- PLAYER -->
       <section id="player" class="view">
-        <button class="pill" data-go="listen">‹ Back to albums</button>
+        <button class="pill" data-go="listen" data-internal-access="true">‹ Back to albums</button>
         <div class="rec-grid inline-style-3">
           <div class="panel rhead">
             <div id="plInfo"></div>
@@ -445,24 +445,115 @@
       const $ = (s) => document.querySelector(s),
         $$ = (s) => [...document.querySelectorAll(s)];
       let recs = [];
-      async function loadRemote() {
-        const response = await fetch("/api/recordings", { cache: "no-store" });
+      let recsLoaded = false;
+      let albumCounts = { exp: 0, sec: 0, new: 0, bhd: 0 };
+      let accessToken = null;
+      let accessScope = null;
+      async function loadSummary() {
+        const response = await fetch("/api/recordings?summary=1", { cache: "no-store" });
+        if (!response.ok) throw new Error("Could not load guestbook summary.");
+        const payload = await response.json();
+        albumCounts = { ...albumCounts, ...(payload.counts || {}) };
+      }
+      async function loadRemote(token) {
+        const response = await fetch("/api/recordings", {
+          cache: "no-store",
+          headers: { Authorization: `Bearer ${token}` }
+        });
         if (!response.ok) throw new Error("Could not load the guestbook archive.");
         const payload = await response.json();
         recs = (payload.recordings || []).map(r => ({ ...r, data: r.audioUrl || null }));
+        recsLoaded = true;
+      }
+      function clearGuestAccess() {
+        accessToken = null;
+        accessScope = null;
+        recs = [];
+        recsLoaded = false;
+        stopL();
+      }
+      function askForPassword(scope) {
+        const dialog = $("#accessDialog");
+        const form = $("#accessForm");
+        const input = $("#accessPassword");
+        const error = $("#accessError");
+        $("#accessTitle").textContent = scope === "listen" ? "LISTEN ACCESS" : "PROGRESS ACCESS";
+        $("#accessDescription").textContent = scope === "listen"
+          ? "Enter the Listen password to access the voice archive."
+          : "Enter the Progress password to view participation statistics.";
+        input.value = "";
+        error.textContent = "";
+        dialog.showModal();
+        input.focus();
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = (value) => {
+            if (settled) return;
+            settled = true;
+            form.removeEventListener("submit", submit);
+            dialog.removeEventListener("close", closed);
+            resolve(value);
+          };
+          const closed = () => finish(null);
+          const submit = async (event) => {
+            event.preventDefault();
+            const password = input.value;
+            const submitButton = form.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            error.textContent = "Checking password…";
+            try {
+              const response = await fetch(`/api/access/${scope}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ password })
+              });
+              const payload = await response.json().catch(() => ({}));
+              if (!response.ok) {
+                error.textContent = payload.error || "Access denied.";
+                input.select();
+                return;
+              }
+              dialog.close();
+              finish(payload.token);
+            } catch {
+              error.textContent = "Could not verify the password. Check your connection and try again.";
+            } finally {
+              submitButton.disabled = false;
+            }
+          };
+          form.addEventListener("submit", submit);
+          dialog.addEventListener("close", closed);
+          $("#accessCancel").onclick = () => dialog.close();
+        });
+      }
+      async function enterProtected(scope) {
+        const token = await askForPassword(scope);
+        if (!token) return;
+        try {
+          await loadRemote(token);
+          accessToken = token;
+          accessScope = scope;
+          go(scope);
+        } catch (error) {
+          clearGuestAccess();
+          alert(error.message || "Could not load protected content.");
+        }
       }
       function save() { /* Production recordings are persisted by the API, never localStorage. */ }
       const fmt = (s) =>
         String(Math.floor(s / 60)).padStart(2, "0") +
         ":" +
         String(s % 60).padStart(2, "0");
-      const countAlbum = (id) => recs.filter((r) => r.album === id).length;
+      const countAlbum = (id) => recsLoaded ? recs.filter((r) => r.album === id).length : (albumCounts[id] || 0);
       const guests = () => [
         ...new Set(recs.filter((r) => r.pid).map((r) => r.pid)),
       ];
 
       /* ---------- NAV ---------- */
       function go(v, scroll) {
+        const staysInListen = accessScope === "listen" && (v === "listen" || v === "player");
+        const staysInProgress = accessScope === "progress" && v === "progress";
+        if (accessScope && !staysInListen && !staysInProgress) clearGuestAccess();
         $$(".view").forEach((e) => e.classList.toggle("on", e.id === v));
         if (v === "progress") renderProgress();
         if (v === "listen") renderListen();
@@ -471,16 +562,23 @@
         window.scrollTo(0, 0);
         if (scroll)
           setTimeout(
-            () =>
-              document
-                .getElementById(scroll)
-                .scrollIntoView({ behavior: "smooth" }),
+            () => document.getElementById(scroll).scrollIntoView({ behavior: "smooth" }),
             60,
           );
       }
       document.addEventListener("click", (e) => {
         const b = e.target.closest("[data-go]");
-        if (b) go(b.dataset.go, b.dataset.scroll);
+        if (!b) return;
+        const target = b.dataset.go;
+        if (target === "listen" || target === "progress") {
+          if (b.dataset.internalAccess === "true" && accessScope === "listen" && target === "listen") {
+            go(target, b.dataset.scroll);
+          } else {
+            enterProtected(target);
+          }
+          return;
+        }
+        go(target, b.dataset.scroll);
       });
 
       /* ---------- LANDING ---------- */
@@ -763,6 +861,7 @@
         if (!response.ok) { $("#recHint").textContent = payload.error || "Could not save recording. Please try again."; return; }
         const saved = { ...payload.recording, data: payload.recording.audioUrl };
         recs.push(saved);
+        albumCounts[cur.id] = (albumCounts[cur.id] || 0) + 1;
         $("#doneMsg").textContent =
           `Saved to Album ${cur.n}: ${cur.name} · ${fmt(saved.dur)}. ${CAP - countAlbum(cur.id)} slots left in this album.`;
         go("done");
@@ -1013,16 +1112,33 @@
         const next = () => {
           if (tok === L.tok) stepL(1, true);
         };
-        if (r.data) {
-          const a = new Audio(r.data);
-          a.onended = next;
-          a.onerror = next;
-          a.play().catch(next);
-          L.h = {
-            stop() {
-              a.pause();
-            },
-          };
+        if (r.data && !r.sim) {
+          // Fetch audio with the in-memory scoped token; native Audio URLs cannot set headers.
+          fetch(r.data, { headers: { Authorization: `Bearer ${accessToken}` }, cache: "no-store" })
+            .then((response) => {
+              if (!response.ok) throw new Error("Audio access denied.");
+              return response.blob();
+            })
+            .then((blob) => {
+              if (tok !== L.tok) return;
+              const objectUrl = URL.createObjectURL(blob);
+              const a = new Audio(objectUrl);
+              a.onended = next;
+              a.onerror = next;
+              L.h = {
+                stop() {
+                  a.pause();
+                  URL.revokeObjectURL(objectUrl);
+                },
+              };
+              a.play().catch(next);
+            })
+            .catch(() => {
+              if (tok === L.tok) {
+                $("#lHint").textContent = "Could not load this audio. Please try again.";
+                stopL();
+              }
+            });
           L.len = r.dur;
         } else {
           L.h = synth(r.dur, next);
@@ -1096,7 +1212,7 @@
         f();
       }
       draw();
-      loadRemote().then(() => { renderCards(); }).catch(() => {
+      loadSummary().then(() => { renderCards(); }).catch(() => {
         $("#albumCards").innerHTML = '<p class="hint">The online guestbook is temporarily unavailable. Please refresh in a moment.</p>';
       });
     </script>

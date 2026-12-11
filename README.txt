@@ -10,7 +10,7 @@ FILES
 
 REQUIRED CLOUDFLARE PAGES SETTINGS (Production)
 D1 binding: DB -> onederland-gala
-Secrets: ADMIN_PASSWORD, TIGRIS_ACCESS_KEY_ID, TIGRIS_SECRET_ACCESS_KEY
+Secrets: ADMIN_PASSWORD, LISTEN_PASSWORD, PROGRESS_PASSWORD, TIGRIS_ACCESS_KEY_ID, TIGRIS_SECRET_ACCESS_KEY
 Text variables: TIGRIS_BUCKET=onederland-gala-audio, TIGRIS_ENDPOINT=https://t3.storage.dev
 
 IMPORTANT
@@ -20,7 +20,9 @@ IMPORTANT
 4. Demo recordings in Admin are local, simulated display-only entries. Reset demo data removes only those local demo entries; it does not delete real recordings.
 5. Audio uploads are limited to 25 MB per recording.
 6. Admin login uses an HttpOnly, Secure, SameSite=Strict session cookie valid for 8 hours.
-7. This version does not import any old localStorage recordings. Existing local browser data remains untouched in that browser.
+7. Listen and Progress use separate server-verified passwords: LISTEN_PASSWORD and PROGRESS_PASSWORD. Their scoped access tokens are kept only in page memory, expire after 30 minutes, and are required by protected recording APIs. Opening either section from the home page asks for its password again.
+8. The public homepage summary exposes aggregate album counts only; recording names and metadata require a Listen or Progress token (or an administrator session). Audio files require a Listen token or administrator session.
+9. This version does not import any old localStorage recordings. Existing local browser data remains untouched in that browser.
 
 DEPLOYMENT
 Commit and push the contents of this folder to the connected GitHub repository. Cloudflare Pages will build/deploy automatically. Do not set a build command. Keep Build output directory as the repository root (.). The functions/ directory must be at the repository root.
